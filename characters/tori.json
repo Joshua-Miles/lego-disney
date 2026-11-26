@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "tori",
+    "head": "lightNougat",
+    "face": "tori",
+    "bodyWear": null,
+    "torso": "tori",
+    "leftArm": "greyLeft",
+    "rightArm": "greyRight",
+    "leftHand": "lightNougatLeft",
+    "rightHand": "lightNougatRight",
+    "waist": "blue",
+    "leftLeg": "blueLeft",
+    "rightLeg": "blueRight"
+}

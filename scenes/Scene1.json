@@ -1,0 +1,39 @@
+{
+  "name": "Scene1",
+  "widthInStuds": 100,
+  "depthInStuds": 100,
+  "objects": [
+    {
+      "id": 1760440716691,
+      "type": "GrassAreaSM",
+      "rotationDeg": 270,
+      "studsX": -4,
+      "studsZ": 8,
+      "platesY": 0
+    },
+    {
+      "id": 1760440718885,
+      "type": "GrassAreaSM",
+      "rotationDeg": 270,
+      "studsX": -4,
+      "studsZ": 0,
+      "platesY": 0
+    },
+    {
+      "id": 1760440730066,
+      "type": "GrassAreaSM",
+      "rotationDeg": 270,
+      "studsX": 4,
+      "studsZ": 8,
+      "platesY": 0
+    },
+    {
+      "id": 1760447470196,
+      "type": "GrassAreaSM",
+      "rotationDeg": 0,
+      "studsX": -13,
+      "studsZ": -10,
+      "platesY": 0
+    }
+  ]
+}

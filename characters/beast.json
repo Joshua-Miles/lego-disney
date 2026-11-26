@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "beast",
+    "head": "beast",
+    "face": "beast",
+    "bodyWear": null,
+    "torso": "beast",
+    "leftArm": "darkRoyalBlueLeft",
+    "rightArm": "darkRoyalBlueRight",
+    "leftHand": "reddishBrownLeft",
+    "rightHand": "reddishBrownRight",
+    "waist": "darkRoyalBlue",
+    "leftLeg": "darkRoyalBlueLeft",
+    "rightLeg": "darkRoyalBlueRight"
+}

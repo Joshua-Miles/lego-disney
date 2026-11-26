@@ -1,0 +1,17 @@
+So if you came across this file, you're probably wondering how my stuff works.
+As far as the Lua stuff goes, feel free to ask me any questions about the code;
+but if you're just wondering what the mechanics are then read this file.
+
+-Each player controls one of Arvin's faces. 
+-Arvin's faces gradually move forward (up until a certain point).
+-If you fall then you suffer a horizontal penalty (back until a certain point).
+	*If you fall, you'll be dropped back down from the top
+-To prevent yourself from suffering that penalty, jump from carpet to carpet.
+-Jumping in this game is influenced by SSB:
+	*Tap once to normal jump
+	*Gallop to hi-jump (only available if you're jumping from a platform)
+	*If you roll off an edge, you're able to normal jump one time.
+	*When falling from the top, you're able to normal jump one time.
+-Whichever player is ahead (further right) at the end gets a pretty easy chart.
+-Whichever player is behind (further left) gets a very difficult chart.
+-If two players tie, they are given a reasonably difficult chart.

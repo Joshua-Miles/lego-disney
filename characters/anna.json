@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "anna",
+    "head": "anna",
+    "face": null,
+    "bodyWear": null,
+    "torso": "anna",
+    "leftArm": "purpleLeft",
+    "rightArm": "purpleRight",
+    "leftHand": "lightNougatLeft",
+    "rightHand": "lightNougatRight",
+    "waist": "darkRoyalBlue",
+    "leftLeg": "darkRoyalBlueLeft",
+    "rightLeg": "darkRoyalBlueRight"
+}

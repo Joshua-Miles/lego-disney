@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "school",
+    "head": "lightNougat",
+    "face": "taylorGlasses",
+    "bodyWear": null,
+    "torso": "school",
+    "leftArm": "whiteLeft",
+    "rightArm": "whiteRight",
+    "leftHand": "lightNougatLeft",
+    "rightHand": "lightNougatRight",
+    "waist": "black",
+    "leftLeg": "blackBootsLeft",
+    "rightLeg": "blackBootsRight"
+}

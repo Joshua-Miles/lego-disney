@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "vmas",
+    "head": "lightNougat",
+    "face": "taylor",
+    "bodyWear": null,
+    "torso": "vmas",
+    "leftArm": "lightNougatLeft",
+    "rightArm": "lightNougatRight",
+    "leftHand": "lightNougatLeft",
+    "rightHand": "lightNougatRight",
+    "waist": "silver",
+    "leftLeg": "silverLeft",
+    "rightLeg": "silverRight"
+}

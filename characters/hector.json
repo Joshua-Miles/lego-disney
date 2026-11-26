@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "hector",
+    "head": "hector",
+    "face": null,
+    "bodyWear": null,
+    "torso": "hector",
+    "leftArm": "hectorLeft",
+    "rightArm": "hectorRight",
+    "leftHand": null,
+    "rightHand": null,
+    "waist": null,
+    "leftLeg": "hectorLeft",
+    "rightLeg": "hectorRight"
+}

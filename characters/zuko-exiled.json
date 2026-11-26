@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "zuko",
+    "head": "lightNougat",
+    "face": "zuko",
+    "bodyWear": "redArmor",
+    "torso": "blackTunic",
+    "leftArm": "brownLeft",
+    "rightArm": "brownRight",
+    "leftHand": "lightNougatLeft",
+    "rightHand": "lightNougatRight",
+    "waist": "black",
+    "leftLeg": "blackWBootsLeft",
+    "rightLeg": "blackWBootsRight"
+}

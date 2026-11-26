@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "taylorLautner",
+    "head": "mediumNougat",
+    "face": "sokka",
+    "bodyWear": null,
+    "torso": "suit",
+    "leftArm": "blackLeft",
+    "rightArm": "blackRight",
+    "leftHand": "tanLeft",
+    "rightHand": "tanRight",
+    "waist": "black",
+    "leftLeg": "blackLeft",
+    "rightLeg": "blackRight"
+}

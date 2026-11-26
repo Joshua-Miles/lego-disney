@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "mickey",
+    "head": "mickey",
+    "face": null,
+    "bodyWear": null,
+    "torso": "mickey",
+    "leftArm": "blackLeft",
+    "rightArm": "blackRight",
+    "leftHand": "whiteLeft",
+    "rightHand": "whiteRight",
+    "waist": "red",
+    "leftLeg": "mickeyLeft",
+    "rightLeg": "mickeyRight"
+}

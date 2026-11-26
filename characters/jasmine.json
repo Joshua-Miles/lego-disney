@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "jasmine",
+    "head": "jasmine",
+    "face": null,
+    "bodyWear": null,
+    "torso": "jasmine",
+    "leftArm": "mediumNougatLeft",
+    "rightArm": "mediumNougatRight",
+    "leftHand": "mediumNougatLeft",
+    "rightHand": "mediumNougatRight",
+    "waist": "lightTeal",
+    "leftLeg": "lightTealLeft",
+    "rightLeg": "lightTealRight"
+}

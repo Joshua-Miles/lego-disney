@@ -1,0 +1,15 @@
+{
+    "headWear": null,
+    "hair":  "sokka",
+    "head": "lightBrown",
+    "face": "sokka",
+    "bodyWear": null,
+    "torso": "waterTribe",
+    "leftArm": "waterTribeLeft",
+    "rightArm": "waterTribeRight",
+    "leftHand": "nougatLeft",
+    "rightHand": "nougatRight",
+    "waist": "waterTribe",
+    "leftLeg": "waterTribeLeft",
+    "rightLeg": "waterTribeRight"
+}
