@@ -8,10 +8,29 @@ export function loadEncanto(position: LegoCoordinate): Room {
         spaces: [
             {
                 type: 'empty',
-                // song: Songs.Debut.aPlaceInThisWorld,
                 area: relative(position, {
                     x1: 22,
                     x2: 54,
+                    z1: 6,
+                    z2: 8
+                })
+            },
+            {
+                type: 'song',
+                song: Songs.Encanto.SurfacePressure,
+                area: relative(position, {
+                    x1: 31,
+                    x2: 33,
+                    z1: 6,
+                    z2: 8
+                })
+            },
+            {
+                type: 'song',
+                song: Songs.Encanto.WeDontTalkAboutBruno,
+                area: relative(position, {
+                    x1: 41,
+                    x2: 43,
                     z1: 6,
                     z2: 8
                 })
@@ -36,6 +55,16 @@ export function loadEncanto(position: LegoCoordinate): Room {
                     source={encantoModels.ghost}
                 />
             )
+        },
+        Interior: (props) => {
+            return (
+                <ModelObject
+                    {...props}
+                    position={position}
+                    metersPerStud={20}
+                    source={encantoModels.interior}
+                />
+            )
         }
     }
 }
@@ -51,5 +80,10 @@ export const encantoModels = {
         name: 'encanto-ghost',
         obj: require('./encanto-ghost.obj'),
         mtl: require('./encanto-ghost.mtl')
+    },
+    interior: {
+        name: 'encanto-interior',
+        obj: require('./encanto-interior.obj'),
+        mtl: require('./encanto-interior.mtl')
     },
 }

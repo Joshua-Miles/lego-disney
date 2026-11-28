@@ -16,6 +16,26 @@ export function loadMoana(position: LegoCoordinate): Room {
                     z2: 0
                 })
             },
+            {
+                type: 'song',
+                song: Songs.Moana.HowFarIllGo,
+                area: relative(position, {
+                    x1: 60,
+                    x2: 62,
+                    z1: -2,
+                    z2: 0
+                })
+            },
+            {
+                type: 'song',
+                song: Songs.Moana.Shiny,
+                area: relative(position, {
+                    x1: 72,
+                    x2: 74,
+                    z1: -2,
+                    z2: 0
+                })
+            }
         ],
         Display: (props) => {
             return (
@@ -36,7 +56,17 @@ export function loadMoana(position: LegoCoordinate): Room {
                     source={moanaModels.ghost}
                 />
             )
-        }
+        },
+        Interior: (props) => {
+            return (
+                <ModelObject
+                    {...props}
+                    position={position}
+                    metersPerStud={20}
+                    source={moanaModels.interior}
+                />
+            )
+        },
     }
 }
 
@@ -51,5 +81,10 @@ export const moanaModels = {
         name: 'moana-ghost',
         obj: require('./moana-ghost.obj'),
         mtl: require('./moana-ghost.mtl')
+    },
+    interior: {
+        name: 'moana-interior',
+        obj: require('./moana-interior.obj'),
+        mtl: require('./moana-interior.mtl')
     },
 }

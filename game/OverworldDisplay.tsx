@@ -229,9 +229,9 @@ export function OverworldDisplay() {
                 <Record
                     song={song.song}
                     position={{
-                        studsX: song.area.x1 + ((song.area.x2 - song.area.x1) / 2) - 1,
+                        studsX: song.area.x1 + ((song.area.x2 - song.area.x1) / 2) - 2,
                         studsZ: song.area.z1 + ((song.area.z2 - song.area.z1) / 2),
-                        platesY: floorIndex * 23 + 4
+                        platesY: 3
                     }}
                 />
             )))}

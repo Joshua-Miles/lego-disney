@@ -8,10 +8,29 @@ export function loadAladdin(position: LegoCoordinate): Room {
         spaces: [
             {
                 type: 'empty',
-                // song: Songs.Debut.aPlaceInThisWorld,
                 area: relative(position, {
                     x1: -5,
                     x2: 26,
+                    z1: 6,
+                    z2: 8
+                })
+            },
+            {
+                type: 'song',
+                song: Songs.Aladdin.PrinceAli,
+                area: relative(position, {
+                    x1: 8,
+                    x2: 10,
+                    z1: 6,
+                    z2: 8
+                })
+            },
+            {
+                type: 'song',
+                song: Songs.Aladdin.FriendLikeMe,
+                area: relative(position, {
+                    x1: 26,
+                    x2: 28,
                     z1: 6,
                     z2: 8
                 })
@@ -36,6 +55,16 @@ export function loadAladdin(position: LegoCoordinate): Room {
                     source={aladdinModels.ghost}
                 />
             )
+        },
+        Interior: (props) => {
+            return (
+                <ModelObject
+                    {...props}
+                    position={position}
+                    metersPerStud={20}
+                    source={aladdinModels.interior}
+                />
+            )
         }
     }
 }
@@ -51,5 +80,10 @@ export const aladdinModels = {
         name: 'aladdin-ghost',
         obj: require('./aladdin-ghost.obj'),
         mtl: require('./aladdin-ghost.mtl')
+    },
+    interior: {
+        name: 'aladdin-interior',
+        obj: require('./aladdin-interior.obj'),
+        mtl: require('./aladdin-interior.mtl')
     },
 }

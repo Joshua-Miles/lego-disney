@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimationTarget, DanceRoutine, InputListenerSource, legoToVector, Minifigure, MinifigureAnimation, MinifigureAnimationStep, MinifigureProps, Player1, Player2, TrackingLight, useInputListeners } from "shared";
 import { useGame } from "./GameContext";
 import { Environment, PerspectiveCamera } from "@react-three/drei";
-import {  } from "rooms";
+import { loadAladdin, loadBeautyAndTheBeast, loadCoco, loadEncanto, loadFrozen, loadMoana } from "rooms";
 import { PerspectiveCameraProps, useFrame } from "@react-three/fiber";
 import { Songs } from "songs";
 import { Scene } from "three";
@@ -35,164 +35,66 @@ const defaultPositions = {
 }
 
 const Environments = {
-    // Debut: {
-    //     color: '#c7d9b0',
-    //     Room: loadDebut({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // Fearless: {
-    //     color: '#eeca97',
-    //     Room: loadFearless({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // SpeakNow: {
-    //     color: '#d9b4cd',
-    //     Room: loadSpeakNow({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // Red: {
-    //     color: '#a02137',
-    //     Room: loadRed({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // [1989]: {
-    //     color: '#c3d8e1',
-    //     Room: load1989({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: {
-    //         ...defaultPositions,
-    //         singlePlayerPosition: {
-    //             studsX: 4,
-    //             studsZ: 0,
-    //             platesY: 3
-    //         },
-    //         player1Position: {
-    //             studsX: -10,
-    //             studsZ: 2,
-    //             platesY: 2
-    //         },
-    //         player2Position: {
-    //             studsX: 10,
-    //             studsZ: 2,
-    //             platesY: 2
-    //         },
-    //     }
-    // },
-    // Reputation: {
-    //     color: '#8f7e6b',
-    //     Room: loadReputation({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // Lover: {
-    //     color: '#f9afbf',
-    //     Room: loadLover({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // Folklore: {
-    //     color: '#d0b490',
-    //     Room: loadFolklore({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: {
-    //         singlePlayerPosition: defaultSinglePlayerPosition,
-    //         player1Position: { ...defaultPlayer1Position, studsZ: 2 },
-    //         player2Position: { ...defaultPlayer2Position, studsZ: 2 }
-    //     }
-    // },
-    // Evermore: {
-    //     color: '#d1cdcc',
-    //     Room: loadEvermore({
-    //         studsX: -16,
-    //         studsZ: -8,
-    //         platesY: 0
-    //     }),
-    //     positions: {
-    //         singlePlayerPosition: defaultSinglePlayerPosition,
-    //         player1Position: { ...defaultPlayer1Position, studsZ: 2 },
-    //         player2Position: { ...defaultPlayer2Position, studsZ: 2 }
-    //     }
-    // },
-    // Midnights: {
-    //     color: '#97b8bd',
-    //     Room: loadMidnights({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: {
-    //         singlePlayerPosition: {
-    //             studsX: -4,
-    //             studsZ: 2,
-    //             platesY: 2
-    //         },
-    //         player1Position: {
-    //             studsX: -4,
-    //             studsZ: 2,
-    //             platesY: 2
-    //         },
-    //         player2Position: {
-    //             studsX: 4,
-    //             studsZ: 2,
-    //             platesY: 2
-    //         },
-    //     }
-    // },
-    // TorturedPoetsDepartment: {
-    //     color: '#d2cbc7',
-    //     Room: loadTorturedPoets({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // LifeOfAShowGirl: {
-    //     color: '#56ac92',
-    //     Room: loadLifeOfAShowgirl({
-    //         studsX: -16,
-    //         studsZ: -16,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // },
-    // Bonus: {
-    //     color: '#c5b340',
-    //     Room: loadRoof({
-    //         studsX: -16,
-    //         studsZ: -8,
-    //         platesY: 0
-    //     }),
-    //     positions: defaultPositions
-    // }
+    Moana: {
+        color: '#96dce1',
+        Room: loadMoana({
+            studsX: -40,
+            studsZ: -50,
+            platesY: 0,
+            rotationDeg: 180
+        }),
+        positions: defaultPositions
+    },
+    Coco: {
+        color: '#e5ebb3',
+        Room: loadCoco({
+            studsX: -12,
+            studsZ: -8,
+            platesY: 0,
+            rotationDeg: 180
+        }),
+        positions: defaultPositions
+    },
+    Aladdin: {
+        color: '#bdb087',
+        Room: loadAladdin({
+            studsX: -23,
+            studsZ: -6,
+            platesY: 0,
+            rotationDeg: 180
+        }),
+        positions: defaultPositions
+    },
+    Frozen: {
+        color: '#d4f4f6',
+        Room: loadFrozen({
+            studsX: -20,
+            studsZ: -16,
+            platesY: 0,
+            rotationDeg: 180
+        }),
+        positions: defaultPositions
+    },
+    Encanto: {
+        color: '#a9e196',
+        Room: loadEncanto({
+            studsX: -30.5,
+            studsZ: -34,
+            platesY: 0,
+            rotationDeg: 180
+        }),
+        positions: defaultPositions
+    },
+    BeautyAndTheBeast: {
+        color: '#bda2f8',
+        Room: loadBeautyAndTheBeast({
+            studsX: -20,
+            studsZ: -16,
+            platesY: 0,
+            rotationDeg: 180
+        }),
+        positions: defaultPositions
+    },
 }
 
 
@@ -217,7 +119,7 @@ export function DanceDisplay() {
 
     const album = getSelectedAlbum(game.selectedDance.routine);
 
-    const Env = 1 as any// Environments[album] as any;
+    const Env = Environments[album] as any;
 
     const RoomDisplay = Env.Room.Interior ?? Env.Room.Display
 

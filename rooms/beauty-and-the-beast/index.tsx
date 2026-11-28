@@ -8,10 +8,29 @@ export function loadBeautyAndTheBeast(position: LegoCoordinate): Room {
         spaces: [
             {
                 type: 'empty',
-                // song: Songs.Debut.aPlaceInThisWorld,
                 area: relative(position, {
                     x1: 26,
                     x2: 56,
+                    z1: 2,
+                    z2: 4
+                })
+            },
+            {
+                type: 'song',
+                song: Songs.BeautyAndTheBeast.BeOurGuest,
+                area: relative(position, {
+                    x1: 47,
+                    x2: 49,
+                    z1: 2,
+                    z2: 4
+                })
+            },
+            {
+                type: 'song',
+                song: Songs.BeautyAndTheBeast.BeautyAndTheBeast,
+                area: relative(position, {
+                    x1: 29,
+                    x2: 31,
                     z1: 2,
                     z2: 4
                 })
@@ -36,6 +55,16 @@ export function loadBeautyAndTheBeast(position: LegoCoordinate): Room {
                     source={beautyAndTheBeastModels.ghost}
                 />
             )
+        },
+        Interior: (props) => {
+            return (
+                <ModelObject
+                    {...props}
+                    position={position}
+                    metersPerStud={20}
+                    source={beautyAndTheBeastModels.interior}
+                />
+            )
         }
     }
 }
@@ -51,5 +80,10 @@ export const beautyAndTheBeastModels = {
         name: 'beauty-and-the-beast',
         obj: require('./beauty-and-the-beast-ghost.obj'),
         mtl: require('./beauty-and-the-beast-ghost.mtl')
+    },
+    interior: {
+        name: 'beauty-and-the-beast',
+        obj: require('./beauty-and-the-beast-interior.obj'),
+        mtl: require('./beauty-and-the-beast-interior.mtl')
     },
 }
