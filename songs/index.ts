@@ -10,7 +10,7 @@ export const Songs = {
     Moana,
     Aladdin,
     BeautyAndTheBeast,
-    Castle,
+    // Castle,
     Coco,
     Encanto,
     Frozen

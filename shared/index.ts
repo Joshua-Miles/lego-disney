@@ -12,7 +12,6 @@ export * from './parseSm';
 export * from './useSteps';
 export * from './Menu';
 export * from './PlayableCharacter';
-export * from './HealthDisplay';
 export * from './useHudUnits';
 export * from './useInputListeners';
 export * from './Space';

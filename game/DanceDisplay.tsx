@@ -119,7 +119,7 @@ export function DanceDisplay() {
 
     const album = getSelectedAlbum(game.selectedDance.routine);
 
-    const Env = Environments[album] as any;
+    const Env = Environments[album];
 
     const RoomDisplay = Env.Room.Interior ?? Env.Room.Display
 

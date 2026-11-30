@@ -11,7 +11,6 @@ export type PlayerState = {
     stepTimes: number[]
     releaseTimes: number[]
     score: number
-    health: number;
     feedback: null | string
 }
 
@@ -44,10 +43,6 @@ export class Dance {
         return this.new({
             ...this.state,
             currentTimestamp,
-            players: this.getPlayers().map(player => ({
-                ...player.player,
-                health: Math.max(0, player.health - player.getMissedStepsBetween(this.currentTimestamp, currentTimestamp).length)
-            }))
         })
     }
 
@@ -65,13 +60,9 @@ export class Dance {
         return this.state.players.map((_, i) => this.getPlayer(i))
     }
 
-    anyPlayerDied() {
-        return this.state.players.some(player => player.health === 0);
-    }
 
     totalScore() {
-        return Math.round(this.anyPlayerDied() ? 0
-            : this.state.players.reduce((score, player) => score + player.score, 0) * (this.numberOfPlaysers === 1 ? 2 : 1))
+        return Math.round(this.state.players.reduce((score, player) => score + player.score, 0) * (this.numberOfPlaysers === 1 ? 2 : 1))
     }
 
     totalScoreDisplay() {
@@ -108,10 +99,6 @@ export class PlayerDance {
 
     get displayScore() {
         return this.score.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    }
-
-    get health() {
-        return this.player.health;
     }
 
     get player() {
@@ -255,14 +242,12 @@ export class PlayerDance {
         const C = this.getComboLength();
         const comboScore = Q * C;
 
-        const health = (comboScore && (comboScore % 3 === 0)) ? Math.min(this.player.health + 1, 10) : this.player.health;
         const score = this.player.score + stepScore + comboScore;
 
         return this.new({
             ...this.player,
             stepTimes,
             score,
-            health
         });
     }
 
@@ -312,7 +297,6 @@ export class PlayerDance {
         const releaseTimes = [...this.player.releaseTimes];
         releaseTimes[stepIndex] = this.currentTimestamp;
 
-        let health = this.player.health;
         let score = this.player.score;
 
         if (step.duration > 0 && heldDuration > step.duration) {
@@ -328,15 +312,10 @@ export class PlayerDance {
             score = score + stepScore + comboScore;
         }
 
-        if (step.duration > 0 && heldDuration < step.duration) {
-            health--;
-        }
-
         return this.new({
             ...this.player,
             releaseTimes,
             score,
-            health
         })
     }
 

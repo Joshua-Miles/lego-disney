@@ -48,7 +48,7 @@ export function useDance(song: Audio.Sound | null, steps: DanceStep[], numberOfP
             const lastStepTime = dance.steps.reduce((time, step) => Math.max(time, step.timestamp + step.duration), -Infinity)
             const endSongTime = status.durationMillis;
             const endTime = endSongTime ? endSongTime : lastStepTime;
-            if ((status.positionMillis >= endTime && !hasFinishedRef.current) || (game.isIntroFinished && dance.anyPlayerDied())) {
+            if ((status.positionMillis >= endTime && !hasFinishedRef.current)) {
                 hasFinishedRef.current = true;
                 fadeOut(song, 2000);
                 onFinished?.(dance)

@@ -1,5 +1,5 @@
 import { useGame } from "./GameContext";
-import { HealthDisplay, InputListeners, MinifigureAvatar, Player1, Player2, SinglePlayerDanceHud, Typography, useDance, useHudUnits, useInputListeners, useSong, useSteps } from "shared";
+import { InputListeners, MinifigureAvatar, Player1, Player2, SinglePlayerDanceHud, Typography, useDance, useHudUnits, useInputListeners, useSong, useSteps } from "shared";
 import { useEffect, useState } from "react";
 import { Center } from "@react-three/drei";
 import { charactersIndex } from "characters";
@@ -62,7 +62,6 @@ export function DanceHud() {
                 <Typography variant="hud" position={[1.1, -.13, 0]}>
                     {player1.displayScore}
                 </Typography>
-                <HealthDisplay health={player1.health} scale={0.4} position={[.85, -0.4, 0]} />
             </Center>
             <SinglePlayerDanceHud
                 dance={player1}
@@ -88,9 +87,6 @@ export function DanceHud() {
                                 <Typography variant="hud">
                                     {player2.displayScore}
                                 </Typography>
-                            </Center>
-                            <Center top left position={[2, -0.6, 0]} cacheKey={player2.health}>
-                                <HealthDisplay health={player2.health} scale={0.4} position={[.85, -0.4, 0]} />
                             </Center>
                         </group>
                     </Center>

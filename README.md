@@ -20,10 +20,9 @@
 = 20
 
 ## Todos:
-* Remove health / ability to fail songs
 * Fix character selector
-* Fix opening
 * Fix Transparent bricks (frozen, beauty and the beast)
+* Fix opening
 * Fix Zoom Out
 * Audit Songs, Balance
 * Add Bonus content

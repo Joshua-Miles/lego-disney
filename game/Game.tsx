@@ -200,7 +200,7 @@ export class Game {
         }))
     }
 
-    finishSelectedDance(passed: boolean, score: number) {
+    finishSelectedDance(score: number) {
         const songId = this.selectedDance?.routine.title ?? 'Untitled';
         const charactersDropped = this.selectedDance?.characterDrop ?? [];
         const charactersUnlockedByDance = charactersDropped.filter(character => !this.isCharacterUnlocked(character))
@@ -211,7 +211,7 @@ export class Game {
         this.setSlotState(state => ({
             ...state,
             studs: state.studs + score,
-            charactersUnlocked: !passed ? state.charactersUnlocked : [
+            charactersUnlocked: [
                 ...state.charactersUnlocked,
                 ...charactersUnlockedByDance
             ],

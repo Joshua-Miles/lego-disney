@@ -34,15 +34,15 @@ export function DanceResultDisplay({ dance }: DanceResultDisplayProps) {
 
     const hud = useHudUnits();
 
-    const messages = dance.anyPlayerDied() ? failureMessages : successMessages;
+    const messages = successMessages;
 
     const message = useMemo(() => messages[Math.floor(Math.random() * messages.length)], []);
 
     const charactersDropped = game.selectedDance?.characterDrop ?? [];
-    const charactersUnlockedByDance = dance.anyPlayerDied() ? [] : charactersDropped.filter(character => !game.isCharacterUnlocked(character))
+    const charactersUnlockedByDance = charactersDropped.filter(character => !game.isCharacterUnlocked(character))
 
     function onFinished() {
-        game.finishSelectedDance(!dance.anyPlayerDied(), dance.totalScore())
+        game.finishSelectedDance(dance.totalScore())
     }
 
     const sequence = useSequence({ hasStarted: true, onFinished }, [
