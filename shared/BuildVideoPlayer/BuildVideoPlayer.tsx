@@ -21,9 +21,9 @@ const buildDone = require('./build-done.mp3');
 const buildVideos: Record<string, any> = {
     Castle: require('./beauty and the beast.mp4'),
     Moana: require('./moana.mp4'),
-    Coco: require('./beauty and the beast.mp4'),
-    Aladdin: require('./beauty and the beast.mp4'),
-    Frozen: require('./beauty and the beast.mp4'),
+    Coco: require('./coco.mp4'),
+    Aladdin: require('./aladdin.mp4'),
+    Frozen: require('./frozen.mp4'),
     Encanto: require('./encanto.mp4'),
     'Beauty and the Beast': require('./beauty and the beast.mp4')
 }

@@ -8,9 +8,9 @@
 * [2] Aladdin | A whole New World | Friend Like Me - https://brickset.com/sets/40613-1/Mini-Disney-Palace-of-Agrabah
 * [2] Beauty and the Beast | Beauty and the Beast | Be Our Guest - https://brickset.com/sets/41067-1/Belle-s-Enchanted-Castle
 
-* [1] Little Mermaid | Under the sea  - https://brickset.com/sets/40708-1/Mini-Disney-Ariel-s-Castle
-* [1] Cars | Real Gone - https://brickset.com/sets/8487-1/Flo-s-V8-Cafe
-* [1] Mulan | I'll Make a Man out of you - https://brickset.com/sets/41151-1/Mulan-s-Training-Day
+* [1] Little Mermaid | Under the sea  
+* [1] Cars | Real Gone 
+* [1] Mulan | I'll Make a Man out of you 
 * [1] Hercules | Zero to Hero
 * [1] Tarzan | Son of Man
 * [1] Big Hero 6 | Immortals
@@ -19,58 +19,13 @@
 * [1] Steam Boat Shennanigans
 = 20
 
-### Manual:
-* You're Welcome or Shiny
-* Into the Unknown
-* Un Poco Loco
-* Fantasmic
-* Steam Boat Shennanigans
-
-## Characters
-* Moana
-* *Maui
-* Anna
-* Elsa
-* Miguel
-* Hector
-* Mirabel
-* Luisa
-* *Aladdin
-* *Jasmine
-* Beauty
-* *Beast
-* Ariel
-* Eric
-* Mulan
-* Mr. Mulan
-* Hercules
-* Megorah
-* Tarzan
-* Jane
-* Baymax
-* Hero
--- 
-* Lightning McQueen
-* Mater
-
-
-
-
-----
-
-
-
-* I've got a dream
-* When will my life begin
-* 
-
-## Lands
-
-1. The Seas - Moana, Little Mermaid
-2. Europe - Frozen, Beauty and the Beast
-3. Asia - Aladdin, Mulan
-4. Central America - Colo, Encanto
-5. North America - Cars 
-6. 
+## Todos:
+* Remove health / ability to fail songs
+* Fix character selector
+* Fix opening
+* Fix Transparent bricks (frozen, beauty and the beast)
+* Fix Zoom Out
+* Audit Songs, Balance
+* Add Bonus content
 
 ffmpeg -i input.mp4 -c:v libx264 -crf 23 -preset medium -c:a aac -b:a 128k output.mp4
