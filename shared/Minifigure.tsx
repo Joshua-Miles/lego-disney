@@ -1,4 +1,4 @@
-import { OrbitControls } from "@react-three/drei/native"
+import { OrbitControls, OrthographicCamera, PerspectiveCamera, RenderTexture } from "@react-three/drei/native"
 import { Canvas, GroupProps, ThreeElements, useFrame, useLoader, useThree } from "@react-three/fiber/native"
 import { Character } from "characters"
 import { Button, Column } from "designer-m3"
@@ -174,10 +174,10 @@ export const Minifigure = forwardRef(({ animations = [], character, ...props }: 
                 <CharacterPiece source={character.torso} position={[0, 1.35, 0]} />
                 {character.bodyWear && <CharacterPiece source={character.bodyWear} position={character.bodyWear.position ?? [0, 0, 0]} />}
                 <group ref={leftArm} position={character.leftArm.position ?? [.95, 1.45, 0]} rotation={[0, 0, 0]}>
-                    <CharacterPiece source={character.leftArm} position={ [.01, -.4, -.1]} />
+                    <CharacterPiece source={character.leftArm} position={[.01, -.4, -.1]} />
                     {character.leftHand && <CharacterPiece source={character.leftHand} position={[.35, -.9, -.5]} />}
                 </group>
-                <group ref={rightArm} position={character.rightArm.position ??  [-.95, 1.45, 0]} rotation={[0, 0, 0]}>
+                <group ref={rightArm} position={character.rightArm.position ?? [-.95, 1.45, 0]} rotation={[0, 0, 0]}>
                     <CharacterPiece source={character.rightArm} position={[-.01, -.4, -.1]} />
                     {character.rightHand && <CharacterPiece source={character.rightHand} position={[-.35, -.9, -.5]} />}
                 </group>
@@ -204,83 +204,44 @@ export function MinifigureAvatar({ animations, character, disabled = false, ring
     const head = useRef<Group<Object3DEventMap>>(null);
     const leftArm = useRef<Group<Object3DEventMap>>(null);
     const rightArm = useRef<Group<Object3DEventMap>>(null);
-
-    const clippingPlanes = useMemo(() => [
-        new Plane(new Vector3(0, 1, 0), 0),
-        new Plane(new Vector3(0, 1, 0), 0),
-        new Plane(new Vector3(0, 1, 0), 0),
-        new Plane(new Vector3(0, 1, 0), 0)
-    ], [])
-
-    const floor1 = useRef<Mesh>(null);
-    const floor2 = useRef<Mesh>(null);
-    const floor3 = useRef<Mesh>(null);
-    const floor4 = useRef<Mesh>(null);
-
-    useFrame(() => {
-        [floor1, floor2, floor3, floor4].forEach((floor, i) => {
-            if (floor.current) {
-                const meshPosition = new Vector3();
-                const meshQuaternion = new Quaternion();
-                floor.current.getWorldPosition(meshPosition);
-                floor.current.getWorldQuaternion(meshQuaternion)
-                const planeNormal = new Vector3(0, 0, i < 2 ? -1 : 1);
-                planeNormal.applyQuaternion(meshQuaternion);
-                clippingPlanes[i].setFromNormalAndCoplanarPoint(planeNormal, meshPosition);
-            }
-        })
-    })
-
     return (
-        <>
-            <group scale={1} {...props}>
-                <group ref={upperBody} position={[0, 0.85, 0]}>
-                    <group ref={head} position={[0, 2.5, 0]} rotation={[0, 0, 0]}>
-                        {character.hair && <CharacterPiece source={character.hair} position={character.hair.position ?? [0, 0, 0]} clippingPlanes={clippingPlanes} />}
-                        <CharacterPiece source={character.head} position={character.head.position ?? [0, .05, 0]} clippingPlanes={clippingPlanes} />
-                        {character.face && <Face source={character.face} />}
-                    </group>
-                    <CharacterPiece source={character.torso} position={[0, 1.35, 0]} clippingPlanes={clippingPlanes} />
-                    {character.bodyWear && <CharacterPiece source={character.bodyWear} position={character.bodyWear.position ?? [0, 0, 0]} clippingPlanes={clippingPlanes} />}
-                    <group ref={leftArm} position={[.95, 1.45, 0]} rotation={[0, 0, 0]}>
-                        <CharacterPiece source={character.leftArm} position={[.01, -.4, -.1]} clippingPlanes={clippingPlanes} />
-                    </group>
-                    <group ref={rightArm} position={[-.95, 1.45, 0]} rotation={[0, 0, 0]}>
-                        <CharacterPiece source={character.rightArm} position={[-.01, -.4, -.1]} clippingPlanes={clippingPlanes} />
-                    </group>
-                </group>
-
-
-                <mesh ref={floor1} position={[0, 1.8, 0]} rotation={[Math.PI / 2, Math.PI / 8, 0]} visible={true}>
-                    <planeGeometry args={[.5, .5]} />
-                    <meshBasicMaterial color="blue" side={DoubleSide} />
+        <group position={props.position} rotation={props.rotation} scale={props.scale}>
+            <mesh position={[0, 3.2, -1]} rotation={[Math.PI, 0, 0]} >
+                <circleGeometry args={[1.3, 64]} />
+                <meshBasicMaterial transparent>
+                    <RenderTexture attach="map" frames={1} width={512} height={512}>
+                        <ambientLight intensity={1} />
+                        <directionalLight intensity={6} position={[5, 1, 5]} />;
+                        <PerspectiveCamera makeDefault manual aspect={1} position={[0, .5, 4]} fov={35} />
+                        <group ref={upperBody} rotation={[Math.PI, 0, 0]} position={[0, 3.2, -1]}>
+                            <group ref={head} position={[0, 2.5, 0]} rotation={[0, 0, 0]}>
+                                {character.hair && <CharacterPiece source={character.hair} position={character.hair.position ?? [0, 0, 0]} />}
+                                <CharacterPiece source={character.head} position={character.head.position ?? [0, .05, 0]} />
+                                {character.face && <Face source={character.face} />}
+                            </group>
+                            <CharacterPiece source={character.torso} position={[0, 1.35, 0]} />
+                            {character.bodyWear && <CharacterPiece source={character.bodyWear} position={character.bodyWear.position ?? [0, 0, 0]} />}
+                            <group ref={leftArm} position={[.95, 1.45, 0]} rotation={[0, 0, 0]}>
+                                <CharacterPiece source={character.leftArm} position={[.01, -.4, -.1]} />
+                            </group>
+                            <group ref={rightArm} position={[-.95, 1.45, 0]} rotation={[0, 0, 0]}>
+                                <CharacterPiece source={character.rightArm} position={[-.01, -.4, -.1]} />
+                            </group>
+                        </group>
+                    </RenderTexture>
+                </meshBasicMaterial >
+            </mesh>
+            <mesh position={[0, 3.2, -1]} rotation={[Math.PI, 0, 0]} >
+                <ringGeometry args={[1.3, 1.5, 40]} />
+                <meshBasicMaterial color={ringColor} />
+            </mesh>
+            {disabled && (
+                <mesh position={[0, 3.2, -1]} rotation={[Math.PI, 0, 0]} >
+                    <circleGeometry args={[1.3, 40]} />
+                    <meshBasicMaterial color="gray" transparent opacity={0.5} />
                 </mesh>
-                <mesh ref={floor2} position={[0, 1.8, 0]} rotation={[Math.PI / 2, -(Math.PI / 8), 0]} visible={true}>
-                    <planeGeometry args={[.5, .5]} />
-                    <meshBasicMaterial color="blue" side={DoubleSide} />
-                </mesh>
-                <mesh ref={floor3} position={[0, 4.65, 0]} rotation={[Math.PI / 2, (Math.PI / 8), 0]} visible={true}>
-                    <planeGeometry args={[.5, .5]} />
-                    <meshBasicMaterial color="blue" side={DoubleSide} />
-                </mesh>
-                <mesh ref={floor4} position={[0, 4.65, 0]} rotation={[Math.PI / 2, -(Math.PI / 8), 0]} visible={true}>
-                    <planeGeometry args={[.5, .5]} />
-                    <meshBasicMaterial color="blue" side={DoubleSide} />
-                </mesh>
-
-                <mesh position={[0, 3.2, -1]} rotation={[Math.PI, 0, 0]}>
-                    <ringGeometry args={[1.3, 1.5, 40]} />
-                    <meshBasicMaterial color={ringColor} />
-                </mesh>
-
-                {disabled && (
-                    <mesh position={[0, 3.2, -1]} rotation={[Math.PI, 0, 0]} >
-                        <circleGeometry args={[1.3, 40]} />
-                        <meshBasicMaterial color="gray" transparent opacity={0.5} />
-                    </mesh>
-                )}
-            </group>
-        </>
+            )}
+        </group>
     )
 }
 
@@ -319,40 +280,10 @@ type CharacterPieceProps = {
     source: ModelObjectModuleSource
     position: [number, number, number]
     rotation?: [number, number, number]
-    clippingPlanes?: Plane[]
 }
 
-const CharacterPiece = forwardRef(({ source, position, rotation, clippingPlanes }: CharacterPieceProps, ref: ForwardedRef<Group<Object3DEventMap>>) => {
+const CharacterPiece = forwardRef(({ source, position, rotation }: CharacterPieceProps, ref: ForwardedRef<Group<Object3DEventMap>>) => {
     const { object, center } = useModelObject(source)
-
-    useEffect(() => {
-        if (object && clippingPlanes) {
-            object.traverse(child => {
-                child.castShadow = true;
-                if (child.type == 'Mesh') {
-                    // @ts-ignore
-                    child.material.clippingPlanes = clippingPlanes;
-                    // @ts-ignore
-                    child.material.clipShadows = true;
-                    // @ts-ignore
-                    child.material.side = FrontSide;
-
-                    // @ts-ignore
-                    if (Array.isArray(child.material)) {
-                        // @ts-ignore
-                        child.material.forEach(material => {
-                            material.clippingPlanes = clippingPlanes;
-                            // @ts-ignore
-                            material.clipShadows = true;
-                            // @ts-ignore
-                            material.side = FrontSide;
-                        })
-                    }
-                }
-            })
-        }
-    }, [object])
-
     if (!object || !center) return null;
 
     const [x, y, z] = position;
