@@ -237,7 +237,7 @@ export function MinifigureAvatar({ animations, character, disabled = false, ring
                 <group ref={upperBody} position={[0, 0.85, 0]}>
                     <group ref={head} position={[0, 2.5, 0]} rotation={[0, 0, 0]}>
                         {character.hair && <CharacterPiece source={character.hair} position={character.hair.position ?? [0, 0, 0]} clippingPlanes={clippingPlanes} />}
-                        <CharacterPiece source={character.head} position={[0, .05, 0]} clippingPlanes={clippingPlanes} />
+                        <CharacterPiece source={character.head} position={character.head.position ?? [0, .05, 0]} clippingPlanes={clippingPlanes} />
                         {character.face && <Face source={character.face} />}
                     </group>
                     <CharacterPiece source={character.torso} position={[0, 1.35, 0]} clippingPlanes={clippingPlanes} />
