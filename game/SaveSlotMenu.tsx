@@ -25,7 +25,7 @@ export function SaveSlotMenu() {
         <>
             <Menu
                 inputSource={Player1}
-                position={[hud.w(0) + 2, -(hud.dh(16) * options.length / 2), 1]}
+                position={[hud.w(100) - 2, -(hud.dh(16) * options.length / 2), 1]}
                 options={options}
                 onSelect={i => {
                     modelLoader.flagLongLoad();
@@ -41,25 +41,22 @@ export function SaveSlotMenu() {
 
 function TitleCard() {
     const hud = useHudUnits();
-    const [lego, ts] = useLoader(TextureLoader, [
+    const [lego] = useLoader(TextureLoader, [
         require('./IntroDisplay/lego.png').uri,
-        require('./IntroDisplay/ts.png').uri
     ])
-
-    // lego.flipY = false
 
     return (
         <group>
-            <Center top position={[hud.w(63), hud.h(90), 0]}>
+            <Center top position={[hud.w(43), hud.h(92), 0]}>
                 <mesh position={[-.2, 0, 0]} rotation={[0, 0, 0]} >
                     <boxGeometry args={[2, 2, .1]} />
                     <meshStandardMaterial map={lego} />
                 </mesh>
-                <Typography variant="title" position={[ 1, -0.5, 0]}>
-                    Taylor Swift
+                <Typography variant="title" position={[1.5, -0.5, 0]}>
+                    Disney
                 </Typography>
             </Center>
         </group>
-
     )
 }
+

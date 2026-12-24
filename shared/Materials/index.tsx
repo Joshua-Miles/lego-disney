@@ -3,20 +3,21 @@ import { Platform } from "react-native";
 import { RepeatWrapping, TextureLoader } from "three";
 
 export const Materials = {
-    GoldGlitter: () => <ImageMaterial source={require('./gold-glitter.jpg')} />,
+    GoldGlitter: (props: any) => <ImageMaterial source={require('./gold-glitter.jpg')} {...props} />,
     TurquoiseGlitter: () => <ImageMaterial source={require('./turquoise-glitter.jpg')}/>,
     Teal: () => <meshBasicMaterial color="#145e60" />,
     Gold: () => <meshBasicMaterial color="#b19e33" />,
 }
 
 
-function ImageMaterial({ source }: { source: any }) {
+function ImageMaterial({ source, materialProps }: { source: any, materialProps?: any }) {
     const [texture] = useLoader(TextureLoader, [
         asset(source)
     ])
     texture.wrapS = RepeatWrapping;
     texture.wrapT = RepeatWrapping;
-    return <meshStandardMaterial map={texture} />
+    console.log(materialProps)
+    return <meshStandardMaterial map={texture} {...materialProps} />
 }
 
 

@@ -43,7 +43,7 @@ export function Menu<T>({ options, onSelect, listItemWidth, listItemHeight, inpu
                         </mesh>
                         <mesh position={[0, 0, -0.2,]} visible={i !== selectedOptionIndex ? true : false}>
                             <boxGeometry args={[listItemWidth, listItemHeight, 0.5]} />
-                            <meshBasicMaterial color="#ffffff" transparent opacity={0.9}/>
+                            <meshBasicMaterial color="#ffffff" transparent opacity={0.4}/>
                         </mesh>
                     </group>
                 ))}

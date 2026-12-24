@@ -20,7 +20,6 @@
 = 20
 
 ## Todos:
-* Fix character selector
 * Fix Transparent bricks (frozen, beauty and the beast)
 * Fix opening
 * Fix Zoom Out

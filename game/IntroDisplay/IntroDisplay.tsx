@@ -4,7 +4,8 @@ import { charactersIndex } from "characters";
 import { SinglePlayerDanceDisplay } from "game/DanceDisplay";
 import { useGame } from "game/GameContext";
 import { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { InputListeners, legoToVector, Minifigure, MinifigureAnimation, ModelObject, Player1, SinglePlayerDanceHud, SinglePlayerDanceHudProps, TrackingLight, Typography, useDance, useHudUnits, useInputListeners, useLatestCallback, useModelObject, useSequence, useSong, useSteps } from "shared";
+import { opacity } from "react-native-reanimated/lib/typescript/Colors";
+import { InputListeners, legoToVector, METERS_PER_PLATE, Minifigure, MinifigureAnimation, ModelObject, Player1, SinglePlayerDanceHud, SinglePlayerDanceHudProps, TrackingLight, Typography, useDance, useHudUnits, useInputListeners, useLatestCallback, useModelObject, useSequence, useSong, useSteps } from "shared";
 import { PlayerDance } from "shared/Dance/Dance";
 import { Texture, TextureLoader } from "three";
 
@@ -15,39 +16,26 @@ const stage = {
 
 }
 
-const showLEGOLogo: CameraAnimation = {
-    duration: 1500,
-    getCoordinates: p => ([
-        -12 * p,
-        9,
-        12 - (24 * p)
-    ])
+const castleSpec = {
+    name: 'castle',
+    obj: require('./castle.obj'),
+    mtl: require('./castle.mtl')
 }
 
-const showSmallAppsLogo: CameraAnimation = {
-    duration: 1000,
-    getCoordinates: p => ([
-        -12 + (24 * p),
-        9,
-        -12
-    ])
-}
-
-const showTaylor: CameraAnimation = {
-    duration: 1500,
-    getCoordinates: p => ([
-        12 - (12 * p),
-        9,
-        -12 + (24 * p)
-    ])
-}
 
 export function IntroDisplay({ canvas }: { canvas: HTMLCanvasElement }) {
     const game = useGame();
-    const track = useSong(require('./opening.mp3'));
+    const track = useSong(require('./when-you-wish.mp3'));
+    const secondTrack = useSong(require('./fantasmic.mp3'));
     const steps = useSteps(require('./opening.sm'), 'single-expert');
     const dance = useDance(track, steps, 1, () => { }, false);
-    const stageObj = useModelObject(stage)
+    const castle = useModelObject(castleSpec)
+    const logoRef = useRef<any>(null);
+    const titleRef = useRef<any>(null);
+    const hud = useHudUnits();
+    const [lego] = useLoader(TextureLoader, [
+        require('./lego.png').uri,
+    ])
 
     const camera = useRef<CameraRef>(null);
 
@@ -55,55 +43,12 @@ export function IntroDisplay({ canvas }: { canvas: HTMLCanvasElement }) {
         game.finishIntro()
     }
 
-    const video = useMemo(() => {
-        const video = document.createElement('video');
-        video.src = require('./stage-build.mp4')
-        Object.assign(video.style, {
-            display: 'none',
-            position: 'absolute',
-            top: '0px',
-            width: '100vw',
-            height: '100vh'
-        })
-        document.body.append(video);
-        return video;
-    }, [])
-
     const sequence = useSequence({ hasStarted: true, onFinished }, [
         'start',
-        'letTheGamesBegin',
-        'becky',
-        'spacer',
-        'cat',
-        'spacer2',
-        'beginBuild',
-        'endBuild',
-        'stageIn',
-        'danceIn',
-        'showLEGOLogo',
-        'showSmallAppsLogo',
-        'taylorIn',
-        'cameraAngle1',
-        'cameraAngle2'
+        'castle',
+        'logo'
     ])
 
-    const allOtherStages = {
-        start: null,
-        letTheGamesBegin: null,
-        becky: null,
-        spacer: null,
-        cat: null,
-        spacer2: null,
-        beginBuild: null,
-        endBuild: null,
-        stageIn: null,
-        danceIn: null,
-        showLEGOLogo: null,
-        showSmallAppsLogo: null,
-        taylorIn: null,
-        cameraAngle1: null,
-        cameraAngle2: null
-    }
 
     useInputListeners(!game.isIntroFinished, Player1, {
         onStart() {
@@ -112,119 +57,95 @@ export function IntroDisplay({ canvas }: { canvas: HTMLCanvasElement }) {
                 track?.playAsync()
                 document.body?.requestFullscreen();
             }
-            if (sequence.hasPassed('letTheGamesBegin') && game.slots.length > 0) {
-                track?.setPositionAsync(97000)
-                sequence.jumpTo('cameraAngle1')
-                game.finishIntro();
-            }
         }
     })
 
     const syncSequenceToTrack = useLatestCallback(async () => {
         const status = await track?.getStatusAsync();
-        if (!status || !status.isLoaded) return;
+        const secondStatus = await secondTrack?.getStatusAsync();
+        if (!status || !status.isLoaded || !secondStatus?.isLoaded) return;
         const pos = status.positionMillis;
-        if (sequence.isAt('letTheGamesBegin') && pos > 6000) sequence.next();
-        if (sequence.isAt('becky') && pos > 12000) sequence.next();
-        if (sequence.isAt('spacer') && pos > 16000) sequence.next();
-        if (sequence.isAt('cat') && pos > 22000) sequence.next();
-        if (sequence.isAt('spacer2') && pos > 26000) sequence.next();
-        if (sequence.isAt('beginBuild') && pos > 35000) sequence.next();
-        if (sequence.isAt('endBuild') && pos > 41000) sequence.next();
-        if (sequence.isAt('stageIn') && pos > 46000) sequence.next();
-        if (sequence.isAt('danceIn') && pos > 49500) sequence.next();
-        if (sequence.isAt('showLEGOLogo') && pos > 57500) sequence.next();
-        if (sequence.isAt('showSmallAppsLogo') && pos > 65000) sequence.next();
-        if (sequence.isAt('taylorIn') && pos > 75000) sequence.next();
-        if (sequence.isAt('cameraAngle1') && pos > 85000) sequence.next();
-        if (sequence.isAt('cameraAngle2') && pos > 97000) sequence.next();
+        if (sequence.isAt('castle') && pos > 25000) sequence.next();
+        if (sequence.isAt('logo') && pos > 30000) sequence.next();
+        const fadeDuration = 2000;
+        const fadeElapse = pos - 25000;
+        const opacity = fadeElapse / fadeDuration;
+        if (logoRef.current && titleRef.current) {
+            logoRef.current.opacity = opacity;
+            titleRef.current.opacity = opacity;
+        }
+        if (pos > 28000 && !secondStatus?.isPlaying) {
+            secondTrack?.playAsync()
+        }
     });
 
     const pauseTrack = useLatestCallback(() => track?.pauseAsync())
+    const pauseSecondTrack = useLatestCallback(() => secondTrack?.pauseAsync())
 
     useEffect(() => {
         const interval = setInterval(syncSequenceToTrack, 10);
         return () => {
             clearInterval(interval);
             pauseTrack()
+            pauseSecondTrack()
         }
     }, [])
-
-    useEffect(() => {
-        if (sequence.hasReached('beginBuild') && !game.isIntroFinished) {
-            video.style.display = 'block';
-            video.play();
-        }
-    }, [sequence.hasReached('beginBuild')])
-
-    useEffect(() => {
-        if (sequence.hasReached('endBuild')) {
-            video.style.display = 'none';
-        }
-    }, [sequence.hasReached('endBuild')])
-
-    const [lego, smallApps, becky, cat, brainAlive] = useLoader(TextureLoader, [
-        require('./lego.png').uri,
-        require('./small-apps.png').uri,
-        require('./becky.png').uri,
-        require('./cat.png').uri,
-        require('./brain-alive.png').uri,
-    ])
 
     return (
         <>
             <color attach="background" args={['black']} />
-            {stageObj.object &&
-                <primitive
-                    visible={sequence.hasReached('endBuild')}
-                    scale={0.5 / 20}
-                    object={stageObj.object}
-                    rotation={[0, -(Math.PI * .75), 0]}
-                    position={legoToVector({
-                        studsX: 0,
-                        studsZ: 0,
-                        platesY: 0
-                    })}
-                />}
-            <mesh position={[-2.5, 4, -3.54]} rotation={[0, -(Math.PI * .75), 0]} visible={sequence.hasReached('endBuild')}>
-                <boxGeometry args={[5, 5, 0.5]} />
-                <meshStandardMaterial map={lego} />
-            </mesh>
-            <mesh position={[3.4, 4, -3.4]} rotation={[0, (Math.PI * .75), 0]} visible={sequence.hasReached('endBuild')}>
-                <boxGeometry args={[5, 5, 0.5]} />
-                <meshStandardMaterial map={smallApps} />
-            </mesh>
-            <group visible={sequence.hasReached('taylorIn') ? true : false}>
-                <SinglePlayerDanceDisplay
-                    inputSource={Player1}
-                    character={charactersIndex['mickey']}
-                    position={legoToVector({
-                        platesY: 2,
-                        studsX: 0,
-                        studsZ: 0
-                    })}
-                />
-            </group>
+            {sequence.hasPassed('start') &&
+                <>
+                    <Environment
+                        files={require('./skyhdr.hdr')}
+                        background
+                        backgroundIntensity={.2}
+                        backgroundRotation={[0, Math.PI / 2, 0]}
+                        environmentRotation={[0, Math.PI / 2, 0]}
+                    />
+                    <mesh
+                        rotation={[-Math.PI / 2, 0, 0]} // Rotate 90 degrees to lay completely flat
+                        position={[0, 0, 0]}           // Push down slightly so objects sit on it
+                        receiveShadow
+                    >
+                        <circleGeometry args={[75, 64]} />
+                        <meshStandardMaterial color="#265e34" roughness={0.8} />
+                    </mesh>
+                    <ModelObject
+                        source={castleSpec}
+                        metersPerStud={20}
+                        position={{ studsX: 0, platesY: 0, studsZ: 0, rotationDeg: 0 }}
+                    />
+                </>
+            }
             <Hud>
                 {!sequence.hasPassed('start') && <Center>
                     <Typography variant="menu" blinky>
                         Press "Start" to Begin
                     </Typography>
                 </Center>}
-                <IntroHudImage map={sequence.select({
-                    ...allOtherStages,
-                    becky,
-                    cat,
-                    endBuild: brainAlive,
-                })} />
-                <IntroDanceHud
-                    visible={sequence.hasReached('danceIn')}
-                    dance={dance.getPlayer(0)}
-                    showFeedback={false}
-                />
-                {sequence.isAt('becky') && game.slots.length > 0 &&
-                    <SkipMessage />
-                }
+                {(sequence.hasReached('logo') || game.isIntroFinished) && (
+                    <group>
+                        <Center top position={[-1, -3.75, 0]}>
+                            <mesh position={[-.2, 0, 0]} rotation={[0, 0, 0]} >
+                                <boxGeometry args={[2, 2, .1]} />
+                                <meshStandardMaterial
+                                    map={lego}
+                                    transparent
+                                    ref={logoRef}
+                                    opacity={0}
+                                />
+                            </mesh>
+                            <Typography variant="titleNoOutline" position={[1.5, -0.5, 0]} materialProps={{
+                                transparent: true,
+                                opacity: 0,
+                                ref: titleRef
+                            }}>
+                                Disney
+                            </Typography>
+                        </Center>
+                    </group>
+                )}
                 <OrthographicCamera
                     makeDefault
                     position={[0, 0, 10]}
@@ -236,15 +157,9 @@ export function IntroDisplay({ canvas }: { canvas: HTMLCanvasElement }) {
             <TrackingCamera
                 makeDefault
                 ref={camera}
-                position={[0, 9, 12]}
-                animation={sequence.select({
-                    ...allOtherStages,
-                    showLEGOLogo: showLEGOLogo,
-                    showSmallAppsLogo: showSmallAppsLogo,
-                    taylorIn: showTaylor,
-                    cameraAngle1: rPan,
-                    cameraAngle2: zoomOut,
-                })}
+                target={[5, 20, 4.5]}
+                position={[3, 20, 4.5]}
+                animation={sequence.hasPassed('start') ? animation : null}
                 rotation={[0, 0, 0]}
             />
             <TrackingLight />
@@ -252,104 +167,88 @@ export function IntroDisplay({ canvas }: { canvas: HTMLCanvasElement }) {
     );
 }
 
-function IntroDanceHud(props: SinglePlayerDanceHudProps) {
-    const hud = useHudUnits();
-    const getListeners = (player: PlayerDance): InputListeners => ({
-        onUpPressed: () => player.update(player => player.handleInputPress('up')),
-        onUpReleased: () => player.update(player => player.handleInputRelease('up')),
-        onDownPressed: () => player.update(player => player.handleInputPress('down')),
-        onDownReleased: () => player.update(player => player.handleInputRelease('down')),
-        onLeftPressed: () => player.update(player => player.handleInputPress('left')),
-        onLeftReleased: () => player.update(player => player.handleInputRelease('left')),
-        onRightPressed: () => player.update(player => player.handleInputPress('right')),
-        onRightReleased: () => player.update(player => player.handleInputRelease('right')),
-    })
-
-    useInputListeners(true, Player1, getListeners(props.dance));
-    return (
-        <SinglePlayerDanceHud
-            scale={hud.width / 20}
-            rotation={[0, 0.2, 0]}
-            position={[hud.w(8), hud.h(15), 0]}
-            {...props}
-        />
-    )
-}
+type Triple = [number, number, number]
 
 
-function IntroHudImage({ map }: { map: Texture | null, }) {
-    const hud = useHudUnits();
-    if (!map) return null;
-    return (
-        <mesh position={[0, 0, 0]} rotation={[Math.PI, 0, 0]}>
-            <boxGeometry args={[hud.dw(70), hud.dh(100), .1]} />
-            <meshStandardMaterial map={map} />
-        </mesh>
-    )
-}
-
-function SkipMessage() {
-    const hud = useHudUnits();
-    return (
-        <Center position={[hud.w(95), hud.h(95), 0]} top left>
-            <Typography variant="menu">Press "Start" to Skip</Typography>
-        </Center>
-    )
-}
-
-type CameraAnimation = {
+type CameraAnimationNode = {
+    type: 'linear'
     duration: number;
-    getCoordinates: (position: number) => [number, number, number];
+    target: Triple
+    position: Triple
 }
 
-const rPan: CameraAnimation = {
-    duration: 10000,
-    getCoordinates: progress => [
-        0 + (5 * progress),
-        10,
-        6
-    ]
+class CameraAnimation {
+    private startingTarget: Triple;
+    private startingPosition: Triple;
+    private nodes: CameraAnimationNode[] = [];
+
+    constructor(startingTarget: Triple, startingPosition: Triple) {
+        this.startingTarget = startingTarget;
+        this.startingPosition = startingPosition;
+    }
+
+    moveLinear(duration: number, target: Triple, position: Triple) {
+        this.nodes.push({
+            type: 'linear',
+            duration,
+            target,
+            position
+        })
+        return this;
+    }
+
+    wait(duration: number) {
+        const lastNode = this.nodes[this.nodes.length - 1];
+        const target = lastNode?.target ?? this.startingTarget;
+        const position = lastNode?.position ?? this.startingPosition;
+        this.nodes.push({
+            type: 'linear',
+            duration,
+            target,
+            position
+        })
+        return this;
+    }
+
+    getCoordinates(elapsed: number) {
+        let target = this.startingTarget;
+        let position = this.startingPosition;
+        for (let node of this.nodes) {
+            if (elapsed < node.duration) {
+                const progress = Math.min(elapsed / node.duration, 1);
+                target = target.map((a, i) => this.linear(a, node.target[i], progress)) as Triple;
+                position = position.map((a, i) => this.linear(a, node.position[i], progress)) as Triple;
+                break;
+            } else {
+                elapsed -= node.duration;
+                target = node.target;
+                position = node.position;
+            }
+        }
+        return { target, position }
+    }
+
+    private linear(a: number, b: number, progress: number) {
+        return a + (b - a) * progress;
+    }
 }
 
-const lUp: CameraAnimation = {
-    duration: 10000,
-    getCoordinates: progress => [
-        -5,
-        5 + (2 * progress),
-        6
-    ]
-}
+const animation = new CameraAnimation([5, 21, 4.5], [3, 20, 4.5])
+    .moveLinear(3000, [5, 21, 4.5], [3, 20, 4.5])
+    .moveLinear(2000, [5, 20.5, 4.5], [3, 20, 4.5])
+    .moveLinear(7000, [5, 13, 4.5], [-4, 13, 4.5])
+    .moveLinear(3000, [5, 10, 4.5], [-1, 10, -2.5])
+    .moveLinear(3000, [5, 7, 4.5], [2, 7, -8.5])
+    .moveLinear(3000, [5, 5, 4.5], [5, 4, -14.5])
+    .moveLinear(3000, [5, 5, 4.5], [5, 4, -22])
 
-const rUp: CameraAnimation = {
-    duration: 10000,
-    getCoordinates: progress => [
-        5,
-        5 + (2 * progress),
-        6
-    ]
-}
 
-const zoomOut: CameraAnimation = {
-    duration: 10000,
-    getCoordinates: progress => [
-        0,
-        5,
-        6 + (progress * 10)
-    ]
-}
-
-const cameraAnimations: CameraAnimation[] = [
-    rPan,
-    zoomOut,
-    lUp,
-    rUp
-]
 
 type CameraRef = {
     startAnimation(animation: CameraAnimation): void;
 }
 
-const TrackingCamera = forwardRef(({ animation, ...props }: PerspectiveCameraProps & { makeDefault: boolean, animation?: CameraAnimation | null }, ref: ForwardedRef<CameraRef>) => {
+const TrackingCamera = forwardRef(({ animation, target, ...props }: PerspectiveCameraProps & { makeDefault: boolean, animation?: CameraAnimation | null, target: [number, number, number] }, ref: ForwardedRef<CameraRef>) => {
     const cameraRef = useRef<any>(null);
 
     function startAnimation(animation: CameraAnimation) {
@@ -373,15 +272,14 @@ const TrackingCamera = forwardRef(({ animation, ...props }: PerspectiveCameraPro
 
     function animate() {
         if (animationState.startTime === null || animationState.animation === null) {
-            cameraRef.current.lookAt(0, 2, 0)
+            cameraRef.current.lookAt(...target)
             return;
         }
         const now = Date.now();
         const elapsed = now - animationState.startTime;
-        const progress = Math.min(elapsed / animationState.animation.duration, 1);
-        const newPosition = animationState.animation.getCoordinates(progress)
-        cameraRef.current.position.set(...newPosition)
-        cameraRef.current.lookAt(0, 0, 0)
+        const next = animationState.animation.getCoordinates(elapsed)
+        cameraRef.current.position.set(...next.position)
+        cameraRef.current.lookAt(...next.target)
     }
 
     useFrame(() => {

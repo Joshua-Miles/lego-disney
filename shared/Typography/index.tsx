@@ -1,16 +1,20 @@
 import { Text3D } from "@react-three/drei";
-import { useLoader, } from "@react-three/fiber";
 import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 import { Materials } from "shared/Materials";
-import { RepeatWrapping, TextureLoader } from "three";
 
 const variants = {
     title: {
         size: 1,
         material: Materials.GoldGlitter,
-        font: require('Roboto_Regular.json'),
+        font: require('Waltograph_Regular.json'),
         outline: true
+    },
+    titleNoOutline: {
+        size: 1,
+        material: Materials.GoldGlitter,
+        font: require('Waltograph_Regular.json'),
+        outline: false
     },
     loading: {
         size: .3,
@@ -76,9 +80,10 @@ export type TypographyProps = Omit<Text3DProps, 'font'> & {
     variant: TypographyVariant
     blinky?: boolean;
     position?: number[]
+    materialProps?: any
 }
 
-export function Typography({ children, variant, position = [0, 0, 0], blinky, ...props }: TypographyProps) {
+export function Typography({ children, variant, position = [0, 0, 0], blinky, ref, materialProps, ...props }: TypographyProps) {
     const Variant = variants[variant];
     const [visible, setVisible] = useState(true);
 
@@ -98,9 +103,10 @@ export function Typography({ children, variant, position = [0, 0, 0], blinky, ..
                     {children}
                     <meshStandardMaterial color="black" />
                 </Text3D>}
-            <Text3D {...props} font={Variant.font} visible={visible} size={Variant.size} position={position}>
+            <Text3D {...props} font={Variant.font} visible={visible} size={Variant.size} position={position}  >
                 {children}
-                <Variant.material />
+                {/* @ts-ignore */}
+                <Variant.material materialProps={materialProps} />
                 {/* <Materials.Teal />  */}
             </Text3D>
         </>
