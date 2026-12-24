@@ -7,14 +7,11 @@ import {
   KeyToneSet,
   Column,
 } from "designer-m3";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Globals } from "@triframe/ambassador";
 import { StatusBar } from "react-native";
 import { useFonts } from 'expo-font'
 import { SoundtrackProvider } from "shared";
 
 
-Globals.storage = AsyncStorage;
 
 const keyTones: KeyToneSet = {
   set: 60,

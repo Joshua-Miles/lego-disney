@@ -1,3 +1,6 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3b14dbeb93f4b66f4cccd273baab2d7b6b22b3e494abce9064e32bf2e59de397
-size 133
+newmtl 0
+Kd 0.001214108 0.006048833 0.01161224
+newmtl 72
+Kd 0.1470273 0.1529262 0.1356333
+newmtl 80
+Kd 0.3712378 0.3915726 0.4507858
