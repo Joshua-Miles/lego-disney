@@ -331,43 +331,36 @@ const rPan: CameraAnimation = {
     duration: 10000,
     getCoordinates: progress => [
         0 + (5 * progress),
-        10,
-        6
-    ]
-}
-
-const lUp: CameraAnimation = {
-    duration: 10000,
-    getCoordinates: progress => [
-        -5,
-        5 + (2 * progress),
-        6
-    ]
-}
-
-const rUp: CameraAnimation = {
-    duration: 10000,
-    getCoordinates: progress => [
         5,
-        5 + (2 * progress),
         6
     ]
 }
+
+const lPan: CameraAnimation = {
+    duration: 10000,
+    getCoordinates: progress => [
+        0 - (5 * progress),
+        3,
+        6
+    ]
+}
+
 
 const zoomOut: CameraAnimation = {
     duration: 10000,
     getCoordinates: progress => [
         0,
-        5,
+        3,
         6 + (progress * 10)
     ]
 }
 
 const cameraAnimations: CameraAnimation[] = [
     rPan,
+    lPan,
     zoomOut,
-    lUp,
-    rUp
+    // lUp,
+    // rUp
 ]
 
 function TrackingCamera({ ...props }: PerspectiveCameraProps & { makeDefault: boolean }) {

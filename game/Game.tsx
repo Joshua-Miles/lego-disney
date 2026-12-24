@@ -156,7 +156,6 @@ export class Game {
     }
 
     isCharacterUnlocked(character: string) {
-        return true;
         return this.slotState?.charactersUnlocked.includes(character);
     }
 

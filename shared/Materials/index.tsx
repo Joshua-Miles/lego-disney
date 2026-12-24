@@ -16,7 +16,6 @@ function ImageMaterial({ source, materialProps }: { source: any, materialProps?:
     ])
     texture.wrapS = RepeatWrapping;
     texture.wrapT = RepeatWrapping;
-    console.log(materialProps)
     return <meshStandardMaterial map={texture} {...materialProps} />
 }
 

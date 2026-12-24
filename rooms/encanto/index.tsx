@@ -18,6 +18,10 @@ export function loadEncanto(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.Encanto.SurfacePressure,
+                characterDrop: [
+                    'mirabelle',
+                    'luisa',
+                ],
                 area: relative(position, {
                     x1: 31,
                     x2: 33,
@@ -27,6 +31,10 @@ export function loadEncanto(position: LegoCoordinate): Room {
             },
             {
                 type: 'song',
+                characterDrop: [
+                    'mirabelle',
+                    'luisa',
+                ],
                 song: Songs.Encanto.WeDontTalkAboutBruno,
                 area: relative(position, {
                     x1: 41,

@@ -18,6 +18,7 @@ export function loadBeautyAndTheBeast(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.BeautyAndTheBeast.BeOurGuest,
+                characterDrop: [ 'belle', 'beast'],
                 area: relative(position, {
                     x1: 47,
                     x2: 49,
@@ -28,6 +29,7 @@ export function loadBeautyAndTheBeast(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.BeautyAndTheBeast.BeautyAndTheBeast,
+                characterDrop: [ 'belle', 'beast'],
                 area: relative(position, {
                     x1: 29,
                     x2: 31,

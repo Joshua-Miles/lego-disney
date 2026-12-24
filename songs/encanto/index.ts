@@ -2,7 +2,7 @@ import { DanceRoutine } from "shared"
 
 const SurfacePressure: DanceRoutine = {
     title: 'Surface Pressure',
-    chartName: 'single-difficult',
+    chartName: 'single-basic',
     song: require('./surface-pressure.mp3'),
     smFile: require('./surface-pressure.sm')
 }

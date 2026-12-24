@@ -17,6 +17,7 @@ export function loadAladdin(position: LegoCoordinate): Room {
             },
             {
                 type: 'song',
+                characterDrop: ['aladdin', 'jasmine'],
                 song: Songs.Aladdin.PrinceAli,
                 area: relative(position, {
                     x1: 8,
@@ -27,6 +28,7 @@ export function loadAladdin(position: LegoCoordinate): Room {
             },
             {
                 type: 'song',
+                characterDrop: ['aladdin', 'jasmine'],
                 song: Songs.Aladdin.FriendLikeMe,
                 area: relative(position, {
                     x1: 26,

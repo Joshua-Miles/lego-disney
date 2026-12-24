@@ -10,7 +10,7 @@ const HowFarIllGo: DanceRoutine = {
 
 const Shiny: DanceRoutine = {
     title: 'Shiny',
-    chartName: 'single-difficult',
+    chartName: 'single-expert',
     song: require('./shiny.mp3'),
     smFile: require('./shiny.sm')
 }

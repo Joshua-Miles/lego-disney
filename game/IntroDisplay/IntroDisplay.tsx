@@ -83,6 +83,7 @@ export function IntroDisplay({ canvas }: { canvas: HTMLCanvasElement }) {
     const pauseSecondTrack = useLatestCallback(() => secondTrack?.pauseAsync())
 
     useEffect(() => {
+        // onFinished()
         const interval = setInterval(syncSequenceToTrack, 10);
         return () => {
             clearInterval(interval);

@@ -139,6 +139,7 @@ export function parseSm(sm: string): RawSimfile {
         stopsString: string | null,
         emptyOffsetInMeasures: number,
     ) {
+        console.log(stopsString)
         if (!stopsString) {
             return [];
         }

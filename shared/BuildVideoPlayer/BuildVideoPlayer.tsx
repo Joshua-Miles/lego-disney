@@ -42,7 +42,6 @@ export function BuildVideoPlayer() {
             if (hudPrompt?.type !== 'build' || !videoRef.current) return;
             setIsBuilding(true);
             if (!videoRef.current.src) {
-                console.log(buildVideos[hudPrompt.room])
                 videoRef.current.src = buildVideos[hudPrompt.room];
             }
             videoRef.current.play();

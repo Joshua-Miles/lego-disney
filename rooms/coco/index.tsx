@@ -18,6 +18,10 @@ export function loadCoco(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.Coco.RememberMe,
+                characterDrop: [
+                    'miguel',
+                    'hector'
+                ],
                 area: relative(position, {
                     x1: 37,
                     x2: 39,
@@ -28,6 +32,10 @@ export function loadCoco(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.Coco.UnPocoLoco,
+                characterDrop: [
+                    'miguel',
+                    'hector'
+                ],
                 area: relative(position, {
                     x1: 53,
                     x2: 55,

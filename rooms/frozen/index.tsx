@@ -18,6 +18,7 @@ export function loadFrozen(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.Frozen.LoveIsAnOpenDoor,
+                characterDrop: ['anna', 'elsa'],
                 area: relative(position, {
                     x1: 41,
                     x2: 43,
@@ -28,6 +29,7 @@ export function loadFrozen(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.Frozen.LetItGo,
+                characterDrop: ['anna', 'elsa'],
                 area: relative(position, {
                     x1: 61,
                     x2: 63,

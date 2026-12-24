@@ -13,7 +13,12 @@ export type DanceStep = {
 }
 
 
-const beatsToMilliseconds = (beats: number, bpmChanges: BpmChange[]): number => {
+type Stop = {
+    offset: number;
+    duration: number;
+}
+
+const beatsToMilliseconds = (beats: number, bpmChanges: BpmChange[], stops: Stop[]): number => {
     let timestamp = 0;
     let remainingBeats = beats;
     let i = 0;
@@ -28,6 +33,13 @@ const beatsToMilliseconds = (beats: number, bpmChanges: BpmChange[]): number => 
         throw Error('Failed converting beats to timestamp');
     }
     timestamp += remainingBeats * (60000 / bpmChanges[i].bpm);
+    for (let stop of stops) {
+        const offsetMS = stop.offset * 1000;
+        const durationMS = stop.duration * 1000;
+        if (timestamp >= offsetMS) {
+            timestamp += durationMS;
+        }
+    }
     return timestamp;
 }
 
@@ -67,7 +79,7 @@ export function useSteps(source: string, chartName: string) {
             for (let direction of directions) {
                 notes.push({
                     direction: directionsArr[direction],
-                    timestamp: beatsToMilliseconds(arrow.offset * beatsPerMeasure, bpmChanges) + offsetInMilliseconds,
+                    timestamp: beatsToMilliseconds(arrow.offset * beatsPerMeasure, bpmChanges, chart.stops) + offsetInMilliseconds,
                     duration: 0
                 })
             }
@@ -75,8 +87,8 @@ export function useSteps(source: string, chartName: string) {
 
         const freezes = chart.freezes.map((freeze): DanceStep => ({
             direction: directionsArr[freeze.direction],
-            timestamp: beatsToMilliseconds(freeze.startOffset * beatsPerMeasure, bpmChanges) + offsetInMilliseconds,
-            duration: beatsToMilliseconds((freeze.endOffset - freeze.startOffset) * beatsPerMeasure, bpmChanges) - 250
+            timestamp: beatsToMilliseconds(freeze.startOffset * beatsPerMeasure, bpmChanges, chart.stops) + offsetInMilliseconds,
+            duration: beatsToMilliseconds((freeze.endOffset - freeze.startOffset) * beatsPerMeasure, bpmChanges, chart.stops) - 250
         }))
 
         return [

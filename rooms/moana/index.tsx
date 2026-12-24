@@ -19,6 +19,7 @@ export function loadMoana(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.Moana.HowFarIllGo,
+                characterDrop: ['moana', 'maui'],
                 area: relative(position, {
                     x1: 60,
                     x2: 62,
@@ -29,6 +30,7 @@ export function loadMoana(position: LegoCoordinate): Room {
             {
                 type: 'song',
                 song: Songs.Moana.Shiny,
+                characterDrop: ['moana', 'maui'],
                 area: relative(position, {
                     x1: 72,
                     x2: 74,

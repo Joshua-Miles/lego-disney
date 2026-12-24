@@ -161,9 +161,6 @@ export function OverworldDisplay() {
     }
 
     useInputListeners(game.isOverworldActive, Player1, {
-        onStart: () => {
-            game.setPosition(0, { studsX: 0, studsZ: 0 })
-        },
         onSelect: () => {
             const space = spaces.find(space => withinSpace(space.area, position) && space.type !== 'empty');
             if (space?.type === 'teleport') {
