@@ -268,10 +268,10 @@ export function OverworldDisplay() {
                         legoToVector(position)[0],
                         !zoomOut
                             ? (floor * 23 + 2) * METERS_PER_PLATE + 7
-                            : 35,
+                            : 15,
                         !zoomOut
                             ? Math.max(legoToVector(position)[2]) + 10.5
-                            : 60
+                            : 70
                     ]}
                 lookAt={(vector) => typeof vector !== 'number' && vector.set(...legoToVector(position))}
                 rotation={[Math.PI * -0.1, 0, 0]}
