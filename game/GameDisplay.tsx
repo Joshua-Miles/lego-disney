@@ -25,7 +25,7 @@ export function GameDisplay() {
         <InputProvider>
             <SoundtrackProvider>
                 <GameProvider>
-                    <ModelLoaderProvider>
+                    <ModelLoaderProvider preload={models}>
                         <GameCanvas />
                     </ModelLoaderProvider>
                     <BuildVideoPlayer />
